@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import Contact from '../../components/Contact.astro';
+import { site } from '../../data/site';
+import { services, groups } from '../../data/services';
+import { crumbSchema } from '../../data/schema';
+---
+
+<Layout
+  title={`Servicios de ingeniería en Murcia | ${site.name}`}
+  description="Servicios de Sanes Ingeniería en Murcia: certificado energético, boletín eléctrico, proyectos eléctricos, fotovoltaica, recarga, topografía y legalización."
+  schema={[crumbSchema([{ name: 'Inicio', url: `${site.url}/` }, { name: 'Servicios', url: `${site.url}/servicios/` }])]}
+>
+  <section class="shero s-dark">
+    <canvas class="hero__canvas" data-grid aria-hidden="true"></canvas>
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Migas de pan" data-reveal="hero">
+        <a href="/">Inicio</a><span>/</span><span class="volt" aria-current="page">Servicios</span>
+      </nav>
+      <h1 class="display h1" data-split data-hero-title>Servicios de ingeniería <span class="volt">en Murcia.</span></h1>
+      <p class="lead" style="margin-top:28px;opacity:.82" data-reveal="hero">Cuatro áreas de trabajo: energía, renovables e ingeniería eléctrica; industria y edificios; topografía; y consultoría y legalización. Para empresas y particulares.</p>
+    </div>
+  </section>
+
+  {groups.map((g, gi) => (
+    <section class:list={['section', gi % 2 ? 's-paper-2' : 's-paper']} id={g.id.toLowerCase()}>
+      <div class="wrap">
+        <SectionHead n={String(gi + 1).padStart(2, '0')} tag={`${g.id} · ${g.tension}`}>{g.title}</SectionHead>
+        <p class="lead" style="margin-bottom:40px" data-reveal>{g.blurb}</p>
+        <nav class="others" style="border-color:rgba(5,26,58,.18)" aria-label={g.title} data-reveal>
+          {services.filter((s) => s.circuit === g.id).map((s) => (
+            <a href={`/servicios/${s.slug}/`} style="border-color:rgba(5,26,58,.18)">
+              <span class="mono muted">{s.circuit}</span>
+              <b>{s.name}<small>{s.short}</small></b>
+              <Icon name="arrow" />
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+  ))}
+
+  <Contact n="05" />
+</Layout>

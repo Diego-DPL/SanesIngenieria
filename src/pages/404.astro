@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+---
+<Layout title="Página no encontrada (404) | Sanes Ingeniería" description="La página que buscas no existe." noindex dock={false}>
+  <section class="shero s-dark" style="min-height:100svh;display:flex;align-items:center">
+    <canvas class="hero__canvas" data-grid aria-hidden="true"></canvas>
+    <div class="wrap" style="width:100%">
+      <p class="mono" data-reveal="hero"><span class="volt">Error 404</span> <span class="muted">— Página no encontrada</span></p>
+      <h1 class="display h1" style="margin-top:22px" data-split data-hero-title>Página <span class="volt">no encontrada.</span></h1>
+      <p class="lead muted" style="margin-top:26px" data-reveal="hero">La página que buscas no existe o ha cambiado de sitio.</p>
+      <p class="hero__cta" style="margin-top:30px" data-reveal="hero">
+        <a class="btn" href="/">Volver al inicio <Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href="/servicios/">Ver servicios</a>
+      </p>
+    </div>
+  </section>
+</Layout>

@@ -1,11 +1,11 @@
 {
   "name": "Sanes Ingeniería",
   "short_name": "Sanes Ing.",
-  "description": "Servicios profesionales de ingeniería: Certificados Energéticos (CEE), Boletines Eléctricos (CIE), instalaciones fotovoltaicas, topografía, proyectos industriales, consultoría y más.",
+  "description": "Ingeniería energética y eléctrica en Murcia: fotovoltaica, eficiencia y certificados energéticos, recarga, boletines, proyectos y legalización.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#1a3a6e",
+  "background_color": "#030f24",
+  "theme_color": "#030f24",
   "lang": "es",
   "categories": ["business", "utilities"],
   "icons": [

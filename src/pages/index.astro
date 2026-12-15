@@ -1,35 +1,304 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import TrustBar from '../components/TrustBar.astro';
-import Services from '../components/Services.astro';
-import FeaturedServices from '../components/FeaturedServices.astro';
-import Audience from '../components/Audience.astro';
-import Process from '../components/Process.astro';
-import Testimonials from '../components/Testimonials.astro';
-import FAQ from '../components/FAQ.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
-import MobileCTA from '../components/MobileCTA.astro';
-import '../styles/global.css';
+import foto from '../assets/medicion.jpg';
+import fotoCasa from '../assets/fotovoltaica-vivienda.jpg';
+import fotoNave from '../assets/fotovoltaica-nave-industrial.jpg';
+import fotoPlanta from '../assets/planta-solar-atardecer.jpg';
+import fotoPlanta32 from '../assets/planta-solar-atardecer-3x2.jpg';
+import { site, facts, process, faqs, areas, waLink } from '../data/site';
+import { groups } from '../data/services';
+import { faqSchema } from '../data/schema';
+
+const scale = [
+  ['A', '#00a651'], ['B', '#4cb848'], ['C', '#bdd62e'], ['D', '#f2d500'], ['E', '#fbb614'], ['F', '#f0731f'], ['G', '#e5202b'],
+];
+const needs = [
+  { q: 'Quiero poner placas solares', a: 'Instalación fotovoltaica', meta: 'llave en mano', slug: 'instalaciones-fotovoltaicas-murcia' },
+  { q: 'Quiero cargar el coche eléctrico en mi plaza', a: 'Punto de recarga', meta: 'legalizado', slug: 'punto-recarga-vehiculo-electrico-murcia' },
+  { q: 'Mi empresa paga demasiado de luz', a: 'Auditoría energética', meta: 'plan de ahorro', slug: 'auditoria-energetica-murcia' },
+  { q: 'Voy a vender o alquilar un inmueble', a: 'Certificado energético', meta: '24–48 h', slug: 'certificado-energetico-murcia' },
+  { q: 'Tengo que dar de alta la luz o subir la potencia', a: 'Boletín eléctrico', meta: 'en el día', slug: 'boletin-electrico-murcia' },
+  { q: 'Mi empresa necesita un proyecto eléctrico', a: 'Proyecto eléctrico', meta: 'baja y media tensión', slug: 'proyectos-electricos-murcia' },
+  { q: 'Voy a abrir un negocio o montar una nave', a: 'Proyecto y licencia', meta: 'de actividad', slug: 'ingenieria-industrial-murcia' },
+  { q: 'Necesito medir o deslindar una parcela', a: 'Topografía', meta: 'en campo', slug: 'topografia-murcia' },
+  { q: 'Industria me pide papeles de mi instalación', a: 'Legalización', meta: 'ante Industria', slug: 'legalizacion-instalaciones-murcia' },
+];
+const symbols: Record<string, string> = {
+  source: '<circle cx="16" cy="16" r="11"/><path d="M9.5 16q3.25-7 6.5 0t6.5 0"/>',
+  meter: '<circle cx="16" cy="16" r="11"/><path d="M11.5 11.5 16 21l4.5-9.5"/>',
+  breaker: '<path d="M16 3v7M16 22v7M16 22l7-11"/><circle cx="16" cy="10" r="1.2"/>',
+  ground: '<path d="M16 4v12M7 16h18M10.5 21h11M14 26h4"/>',
+};
 ---
 
-<Layout title="Sanes Ingeniería | Ingeniería Técnica en Murcia — CEE, CIE, Fotovoltaica, Topografía y más">
-  <Header />
-  <main>
-    <Hero />
-    {/* <TrustBar /> */}
-    <!-- <FeaturedServices /> -->
-    <Services />
-    <Audience />
-    <Process />
-    {/* <Testimonials /> */}
-    <FAQ />
-    <Contact />
-  </main>
-  <Footer />
-  <WhatsAppButton />
-  <MobileCTA />
+<Layout
+  title="Ingeniería energética y eléctrica en Murcia | Sanes"
+  schema={[faqSchema(faqs)]}
+>
+  <!-- HERO -->
+  <section class="hero s-dark" id="inicio">
+    <canvas class="hero__canvas" data-grid aria-hidden="true"></canvas>
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div class="hero__meta mono" data-reveal="hero">
+        <span><i class="dot"></i>En servicio · {site.hours}</span>
+        <span class="muted">{site.city} · {site.coords}</span>
+      </div>
+
+      <h1 class="hero__title">
+        <small class="mono" data-reveal="hero"><span class="volt">Sanes Ingeniería</span> — Ingenieros colegiados</small>
+        <span class="display h1" style="display:block" data-split data-hero-title>Ingeniería energética y <span class="volt">eléctrica en Murcia.</span></span>
+      </h1>
+
+      <div class="hero__bottom">
+        <div>
+          <p class="lead" style="margin-bottom:26px;opacity:.82" data-reveal="hero">
+            Proyectos, certificación y legalización de instalaciones: fotovoltaica y autoconsumo, puntos de recarga, eficiencia y certificado energético, boletín y proyecto eléctrico. Para empresas y particulares en toda la Región de Murcia.
+          </p>
+          <div class="hero__cta" data-reveal="hero">
+            <a class="btn" href={waLink('Hola, me gustaría solicitar un presupuesto gratuito')} target="_blank" rel="noopener">Pedir presupuesto gratis <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href={`tel:${site.phoneE164}`}><Icon name="phone" /> {site.phone}</a>
+          </div>
+        </div>
+        <p class="legend mono" data-reveal="hero" aria-hidden="true">
+          <span><i class="dot" style="width:6px;height:6px;margin-right:9px"></i>Red en tensión</span><span class="muted">400 V · 50 Hz</span>
+        </p>
+      </div>
+    </div>
+    <div class="wrap" style="width:100%">
+      <dl class="facts" data-reveal="hero">
+        {facts.map((f) => <div><dt class="sr-only">{f.label}</dt><dd><b>{f.value}</b><span>{f.label}</span></dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <!-- POR DÓNDE EMPEZAR: de tu situación al servicio -->
+  <section class="section s-paper" id="que-necesitas">
+    <div class="wrap faq">
+      <div class="faq__head">
+        <SectionHead n="01" tag="Por dónde empezar">¿Qué necesitas resolver?</SectionHead>
+        <p class="lead muted" data-reveal>Elige tu caso y te decimos qué documento o proyecto te hace falta, cuánto tarda y qué incluye.</p>
+        <figure class="fig needs__fig">
+          <div class="fig__img" data-clip>
+            <Image src={foto} alt="Comprobación de tensión con multímetro en una instalación fotovoltaica sobre cubierta" widths={[480, 790]} sizes="(min-width: 1000px) 36vw, 92vw" loading="lazy" />
+            <p class="fig__read mono"><span class="volt">U</span> = 230 V &nbsp;·&nbsp; <span class="volt">f</span> = 50 Hz</p>
+          </div>
+        </figure>
+      </div>
+      <nav class="needs" aria-label="Qué necesitas" data-reveal>
+        {needs.map((n) => (
+          <a href={`/servicios/${n.slug}/`}>
+            <span class="needs__q">{n.q}</span>
+            <span class="needs__a mono"><b>{n.a}</b> · {n.meta}</span>
+            <Icon name="arrow" />
+          </a>
+        ))}
+        <p class="needs__else">¿Tu caso no está en la lista? <a class="link" href="#contacto">Cuéntanoslo <Icon name="arrow" /></a></p>
+      </nav>
+    </div>
+  </section>
+
+  <!-- SERVICIOS: CUADRO GENERAL -->
+  <section class="section s-dark" id="servicios">
+    <div class="wrap">
+      <SectionHead n="02" tag="Servicios">Áreas de <span class="volt">trabajo</span></SectionHead>
+      <div class="board">
+        {groups.map((g) => (
+          <article class="circuit">
+            <div class="circuit__id">
+              <span class="mono volt">{g.id}</span>
+              <span class="breaker" aria-hidden="true"></span>
+            </div>
+            <div class="circuit__main">
+              <div>
+                <h3 class="h3 circuit__title">{g.title}</h3>
+                <p class="mono muted" style="margin:12px 0 14px">{g.tension}</p>
+                <p class="muted" style="max-width:40ch">{g.blurb}</p>
+              </div>
+              <ul class="circuit__items">
+                {g.items.map((it) => (
+                  <li><a href={`/servicios/${it.slug}/`}>{it.label}<Icon name="arrow" /></a></li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center" data-reveal>
+        <span class="muted">¿No ves lo que buscas?</span>
+        <a class="link" href="#contacto">Consúltanos sin compromiso <Icon name="arrow" /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- CEE / CIE -->
+  <section class="section s-paper" id="destacados">
+    <div class="wrap">
+      <SectionHead n="03" tag="Los dos más pedidos">Certificado energético y boletín eléctrico</SectionHead>
+      <div class="sheets">
+        <article class="sheet" data-in data-reveal>
+          <div class="sheet__top">
+            <div>
+              <p class="mono muted">Obligatorio para vender o alquilar</p>
+              <h3 class="h3" style="margin-top:10px">Certificado energético (CEE)</h3>
+            </div>
+            <span class="mono">RD 390/2021</span>
+          </div>
+          <div class="sheet__viz" aria-hidden="true">
+            <div class="scale">
+              {scale.map(([l, c], i) => <i style={`--w:${40 + i * 10}%;--i:${i};background:${c}`}>{l}</i>)}
+            </div>
+          </div>
+          <ul>
+            <li>Visita técnica y toma de datos reales</li>
+            <li>Etiqueta energética de la A a la G</li>
+            <li>Recomendaciones de mejora</li>
+            <li>Registro en el organismo competente incluido</li>
+          </ul>
+          <div class="sheet__foot">
+            <p class="sheet__plazo"><span class="mono muted">Entrega</span><b>24–48 h</b></p>
+            <a class="btn btn--navy" href="/servicios/certificado-energetico-murcia/">Ver certificado energético <Icon name="arrow" /></a>
+          </div>
+        </article>
+
+        <article class="sheet sheet--dark" data-in data-reveal>
+          <div class="sheet__top">
+            <div>
+              <p class="mono muted">Imprescindible para el alta de luz</p>
+              <h3 class="h3" style="margin-top:10px">Boletín eléctrico (CIE)</h3>
+            </div>
+            <span class="mono">REBT</span>
+          </div>
+          <div class="sheet__viz" aria-hidden="true">
+            <svg class="unifilar" viewBox="0 0 400 170" preserveAspectRatio="xMidYMid meet">
+              <path class="hot" pathLength="1" d="M0 36H56" />
+              <rect x="56" y="22" width="28" height="28" />
+              <path pathLength="1" style="--i:1" d="M84 36H122M122 36l22-11M146 36H392" />
+              {[176, 244, 312, 380].map((x, i) => (
+                <g>
+                  <path pathLength="1" style={`--i:${i + 3}`} class={i === 0 ? 'hot' : ''} d={`M${x} 36V70M${x} 70l10 20M${x} 92V138`} />
+                  <circle cx={x} cy="144" r="6" />
+                  <text x={x} y="166" text-anchor="middle">C{i + 1}</text>
+                </g>
+              ))}
+              <text x="70" y="66" text-anchor="middle">kWh</text>
+              <text x="133" y="52" text-anchor="middle">IGA</text>
+              <text x="0" y="24">RED</text>
+            </svg>
+          </div>
+          <ul>
+            <li>Inspección completa de la instalación</li>
+            <li>Alta de luz, cambio de potencia o de titular</li>
+            <li>Verificaciones y medidas reglamentarias</li>
+            <li>Tramitación y registro ante Industria</li>
+          </ul>
+          <div class="sheet__foot">
+            <p class="sheet__plazo"><span class="mono muted">Emisión</span><b>En el día</b></p>
+            <a class="btn" href="/servicios/boletin-electrico-murcia/">Ver boletín eléctrico <Icon name="arrow" /></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTICULARES / EMPRESAS -->
+  <section class="section s-paper" id="para-quien" style="padding-top:0">
+    <div class="wrap">
+      <SectionHead n="04" tag="Para quién">Particulares y empresas</SectionHead>
+      <div class="phases">
+        <article class="phase phase--1" data-reveal>
+          <p class="mono">Monofásica — <span class="muted">Particulares</span></p>
+          <p class="phase__v" aria-hidden="true">230<sup>V</sup></p>
+          <div class="phase__img"><Image src={fotoCasa} alt="Paneles fotovoltaicos de autoconsumo sobre el tejado de una vivienda" widths={[480, 800, 1248]} sizes="(min-width: 900px) 46vw, 92vw" loading="lazy" /></div>
+          <div>
+            <h3 class="h3">Para tu casa</h3>
+            <p class="muted" style="margin-top:10px;max-width:42ch">Autoconsumo solar, recarga del vehículo eléctrico, certificado energético para vender o alquilar y alta de luz.</p>
+          </div>
+          <ul>
+            <li>Placas solares para tu hogar</li>
+            <li>Punto de recarga en tu garaje</li>
+            <li>Certificado energético para venta o alquiler</li>
+            <li>Boletín eléctrico para el alta de luz</li>
+          </ul>
+          <p><a class="link" href="#contacto">Soy particular <Icon name="arrow" /></a></p>
+        </article>
+        <article class="phase phase--3" data-reveal>
+          <p class="mono">Trifásica — <span class="muted">Empresas</span></p>
+          <p class="phase__v" aria-hidden="true">400<sup>V</sup></p>
+          <div class="phase__img"><Image src={fotoNave} alt="Instalación fotovoltaica sobre la cubierta de una nave industrial" widths={[480, 800, 1248]} sizes="(min-width: 900px) 46vw, 92vw" loading="lazy" /></div>
+          <div>
+            <h3 class="h3">Para tu negocio</h3>
+            <p class="muted" style="margin-top:10px;max-width:42ch">Autoconsumo, eficiencia energética, proyectos eléctricos y licencias de actividad para tu empresa.</p>
+          </div>
+          <ul>
+            <li>Fotovoltaica y puntos de recarga</li>
+            <li>Auditorías de eficiencia energética</li>
+            <li>Proyectos eléctricos industriales</li>
+            <li>Licencias de apertura y actividad</li>
+          </ul>
+          <p><a class="link" href="#contacto">Soy empresa <Icon name="arrow" /></a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="section s-dark" id="proceso">
+    <div class="wrap proc">
+      <div class="proc__head">
+        <SectionHead n="05" tag="Proceso">Cómo <span class="volt">trabajamos</span></SectionHead>
+        <p class="lead muted" data-reveal>Cuatro pasos, desde la primera consulta hasta la entrega y el registro de la documentación.</p>
+      </div>
+      <ol class="steps">
+        <li class="steps__line" role="presentation" aria-hidden="true"><i></i></li>
+        {process.map((s) => (
+          <li class="step">
+            <span class="step__sym" aria-hidden="true"><svg viewBox="0 0 32 32" set:html={symbols[s.symbol]} /></span>
+            <div data-reveal>
+              <span class="mono volt">{s.n}</span>
+              <h3 class="h3" style="margin-top:8px">{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FOTO -->
+  <figure class="band">
+    <div class="fig__img band__img" data-clip>
+      <Image class="band__wide" src={fotoPlanta} alt="Planta solar fotovoltaica al atardecer con una línea eléctrica al fondo" widths={[1280, 1920, 2560, 3200]} sizes="100vw" loading="lazy" />
+      <Image class="band__tall" src={fotoPlanta32} alt="Planta solar fotovoltaica al atardecer con una línea eléctrica al fondo" widths={[480, 800, 1200]} sizes="100vw" loading="lazy" />
+    </div>
+  </figure>
+
+  <!-- ZONA -->
+  <section class="section s-paper" id="zona" style="padding-bottom:0">
+    <div class="wrap">
+      <SectionHead n="06" tag={`Dónde trabajamos · ${site.coords}`}>Zona de servicio: Región de Murcia</SectionHead>
+      <div class="cols" style="margin-bottom:clamp(40px,6vw,80px)">
+        <p class="lead" data-reveal>Nos desplazamos a tu vivienda, local o nave en cualquier municipio de la Región. Para proyectos de mayor envergadura, también fuera de ella.</p>
+        <ul class="areas" data-reveal aria-label="Municipios donde trabajamos">
+          {areas.map((a) => <li>{a}</li>)}
+          <li>y resto de la Región</li>
+        </ul>
+      </div>
+    </div>
+    <div aria-hidden="true">
+      {[areas.slice(0, 8), areas.slice(8)].map((row) => (
+        <div class="marquee">
+          {[0, 1].map(() => <div class="marquee__track">{row.map((a) => <><span>{a}</span><i></i></>)}</div>)}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Faq n="07" items={faqs} />
+  <Contact n="08" />
 </Layout>

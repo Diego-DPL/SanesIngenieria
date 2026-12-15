@@ -1,0 +1,10 @@
+---
+interface Props { n: string; tag: string; as?: 'h1' | 'h2'; size?: string }
+const { n, tag, as: Tag = 'h2', size = 'h2' } = Astro.props;
+---
+<header class="shead" data-node>
+  <span class="node" aria-hidden="true"></span>
+  <p class="shead__tag mono"><span class="volt">N.{n}</span><span class="muted">— {tag}</span></p>
+  <Tag class={`display ${size}`} data-split><slot /></Tag>
+  <slot name="after" />
+</header>

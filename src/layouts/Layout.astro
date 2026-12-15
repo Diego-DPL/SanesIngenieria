@@ -1,138 +1,113 @@
 ---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site';
+import { orgSchema, webSchema, pageSchema, graph } from '../data/schema';
+import archivo from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+
 export interface Props {
   title: string;
   description?: string;
+  headerTheme?: 'dark' | 'light';
+  dock?: boolean;
+  schema?: object[];
+  noindex?: boolean;
 }
 
-const { title, description = "Sanes Ingeniería - Ingeniería técnica en Murcia: Certificados Energéticos (CEE), Boletines Eléctricos (CIE), instalaciones fotovoltaicas, topografía, proyectos industriales y más. Presupuesto gratuito en 24h. Servicio en Murcia, Cartagena, La Manga y toda la Región de Murcia." } = Astro.props;
+const { title, description = site.description, headerTheme = 'dark', dock = true, schema = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = `${site.url}/og-image.png`;
+const jsonld = graph(orgSchema(), webSchema(), pageSchema(canonical, title, description), ...schema);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" transition:animate="none">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="certificado energético Murcia, boletín eléctrico Murcia, CIE Murcia, CEE Murcia, instalaciones eléctricas Murcia, fotovoltaica Murcia, punto de recarga Murcia, ingeniería eléctrica Murcia, auditoría energética Murcia, proyectos eléctricos Murcia, naves industriales Murcia, ingeniería civil Murcia, topografía Murcia, levantamiento topográfico Murcia, deslindes Murcia, consultoría técnica Murcia, gestiones ante industria Murcia, certificado energético Cartagena, ingeniero Cartagena, certificado energético La Manga, ingeniero Murcia, ingeniería Región de Murcia" />
-    <meta name="author" content="Sanes Ingeniería" />
-    <meta name="robots" content="index, follow" />
-    
-    <!-- Open Graph -->
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumen para asistentes de IA (llms.txt)" />
+
+    <meta name="geo.region" content="ES-MC" />
+    <meta name="geo.placename" content="Murcia" />
+
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={`https://sanesingenieria.com${Astro.url.pathname}`} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="Sanes Ingeniería" />
-    <meta property="og:image" content="https://sanesingenieria.com/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sanes Ingeniería - Certificados Energéticos, Boletines Eléctricos y más" />
-
-    <!-- Twitter / X Card -->
+    <meta property="og:image:alt" content="Sanes Ingeniería — Ingeniería energética y eléctrica en Murcia" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@sanesingenieria" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://sanesingenieria.com/og-image.png" />
-    <meta name="twitter:image:alt" content="Sanes Ingeniería - Servicios profesionales de ingeniería" />
+    <meta name="twitter:image" content={og} />
 
-    <!-- Canonical -->
-    <link rel="canonical" href={`https://sanesingenieria.com${Astro.url.pathname}`} />
-
-    <!-- Favicon completo (todos los formatos) -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#1a3a6e" />
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-    
-    <title>{title}</title>
+    <meta name="theme-color" content="#030f24" />
+    <link rel="preload" href={archivo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/logo-sm.png" as="image" />
 
-    <!-- Structured Data: LocalBusiness -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Sanes Ingeniería",
-      "url": "https://sanesingenieria.com",
-      "logo": "https://sanesingenieria.com/logo.png",
-      "image": "https://sanesingenieria.com/og-image.png",
-      "telephone": "+34621319662",
-      "email": "jsanes.ing@gmail.com",
-      "description": "Servicios profesionales de ingeniería: Certificados Energéticos (CEE), Boletines Eléctricos (CIE), instalaciones eléctricas, fotovoltaicas, puntos de recarga y auditorías energéticas. Para empresas y particulares.",
-      "priceRange": "$$",
-      "currenciesAccepted": "EUR",
-      "paymentAccepted": "Efectivo, Transferencia bancaria, Tarjeta",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Murcia",
-        "addressRegion": "Región de Murcia",
-        "addressCountry": "ES"
-      },
-      "areaServed": [
-        { "@type": "City", "name": "Murcia" },
-        { "@type": "City", "name": "Cartagena" },
-        { "@type": "City", "name": "La Manga del Mar Menor" },
-        { "@type": "City", "name": "Molina de Segura" },
-        { "@type": "City", "name": "Alcantarilla" },
-        { "@type": "City", "name": "Lorca" },
-        { "@type": "City", "name": "Mazarrón" },
-        { "@type": "City", "name": "Águilas" },
-        { "@type": "City", "name": "Torre-Pacheco" },
-        { "@type": "City", "name": "San Javier" },
-        { "@type": "City", "name": "Los Alcázares" },
-        { "@type": "AdministrativeArea", "name": "Región de Murcia" }
-      ],
-      "openingHoursSpecification": {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "19:00"
-      },
-      "sameAs": [],
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Servicios de Ingeniería",
-        "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Proyectos Eléctricos" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Instalaciones Fotovoltaicas" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Puntos de Carga de Vehículos Eléctricos" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Boletín Eléctrico (CIE)", "description": "Certificado de Instalación Eléctrica para altas de luz, cambios de potencia e inspecciones" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Certificado de Eficiencia Energética (CEE)", "description": "Certificado obligatorio para venta o alquiler de inmuebles" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Auditoría de Eficiencia Energética" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Proyectos de Instalaciones" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Proyectos de Naves Industriales" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Proyectos de Ingeniería Civil" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Estudios del Terreno" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Medición de Parcelas" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Deslindes" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Levantamiento Topográfico" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Servicios Técnicos y Consultoría" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Gestiones ante Industria" } }
-        ]
-      }
-    })} />
-
-    <!-- Structured Data: FAQPage -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "¿Qué es un Certificado Energético (CEE) y cuándo lo necesito?", "acceptedAnswer": { "@type": "Answer", "text": "El Certificado de Eficiencia Energética (CEE) es un documento oficial que califica la eficiencia energética de un inmueble en una escala de la A a la G. Es obligatorio para la venta o alquiler de viviendas, locales y oficinas. Tiene una validez de 10 años." } },
-        { "@type": "Question", "name": "¿Qué es el Boletín Eléctrico (CIE) y para qué sirve?", "acceptedAnswer": { "@type": "Answer", "text": "El Boletín Eléctrico (CIE) es un documento que certifica que tu instalación eléctrica cumple con el Reglamento Electrotécnico de Baja Tensión. Lo necesitas para dar de alta el suministro eléctrico, realizar cambios de potencia, cambios de titularidad o tras la inspección periódica obligatoria." } },
-        { "@type": "Question", "name": "¿Cuánto tiempo se tarda en obtener un certificado?", "acceptedAnswer": { "@type": "Answer", "text": "El Certificado Energético (CEE) se entrega normalmente en 24-48 horas tras la visita técnica. El Boletín Eléctrico (CIE) puede emitirse incluso en el mismo día de la inspección." } },
-        { "@type": "Question", "name": "¿Trabajáis tanto para empresas como para particulares?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, ofrecemos todos nuestros servicios tanto a empresas como a particulares. Desde un Certificado Energético para tu vivienda hasta un proyecto eléctrico completo para una nave industrial." } },
-        { "@type": "Question", "name": "¿El presupuesto es realmente gratuito?", "acceptedAnswer": { "@type": "Answer", "text": "Sí, el presupuesto es totalmente gratuito y sin compromiso. Cuéntanos qué necesitas y te preparamos una propuesta personalizada con el precio cerrado. Sin sorpresas ni costes ocultos." } }
-      ]
-    })} />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          if (!sessionStorage.getItem('sanes:on') && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('is-loading');
+        } catch (e) {}
+        setTimeout(function () {
+          if (!window.__sanes) { d.classList.add('js-fail'); d.classList.remove('is-loading'); }
+        }, 4000);
+      })();
+    </script>
+    <script type="application/ld+json" set:html={jsonld} />
+    <ClientRouter fallback="swap" />
   </head>
-  <body class="bg-white text-gray-800 font-sans">
-    <slot />
+  <body class:list={[dock && 'has-dock']}>
+    <div class="loader" data-loader aria-hidden="true">
+      <div class="loader__row mono"><span>{site.name}</span><span>Puesta en tensión</span></div>
+      <div>
+        <div class="loader__v"><span data-loader-v>000</span><sup>V</sup></div>
+        <div class="loader__bar"><i data-loader-bar></i></div>
+        <div class="loader__row mono"><span class="muted">L1 — N</span><span class="muted">50 Hz</span></div>
+      </div>
+    </div>
+    <div class="pt" data-pt aria-hidden="true" transition:persist="pt">
+      <svg viewBox="0 0 520 60"><path pathLength="1" d="M0 30H120Q145-30 170 30T220 30T270 30T320 30T370 30T400 30H520" /></svg>
+    </div>
+
+    <Header theme={headerTheme} />
+    <main id="contenido">
+      <div class="rail" aria-hidden="true"><div class="rail__fill" data-rail></div></div>
+      <slot />
+    </main>
+    <span class="rail__tip" data-rail-tip aria-hidden="true"></span>
+    <Footer />
+
+    {dock && (
+      <nav class="dock" data-dock aria-label="Contacto rápido">
+        <a href={`tel:${site.phoneE164}`}><Icon name="phone" /> Llamar</a>
+        <a href={waLink('Hola, me gustaría solicitar un presupuesto')} target="_blank" rel="noopener"><Icon name="wa" /> WhatsApp</a>
+        <a href="/#contacto">Presupuesto gratis</a>
+      </nav>
+    )}
+
+    <noscript><style>.loader{display:none!important}</style></noscript>
+    <script>
+      import '../scripts/app.ts';
+    </script>
   </body>
 </html>

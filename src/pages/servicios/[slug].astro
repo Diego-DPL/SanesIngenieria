@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import fotoCasa from '../../assets/fotovoltaica-vivienda.jpg';
+import fotoNave from '../../assets/fotovoltaica-nave-industrial.jpg';
+import fotoRecarga from '../../assets/punto-recarga-garaje.jpg';
+import SectionHead from '../../components/SectionHead.astro';
+import Icon from '../../components/Icon.astro';
+import Faq from '../../components/FAQ.astro';
+import Contact from '../../components/Contact.astro';
+import { site, waLink } from '../../data/site';
+import { services, groupById, type Service } from '../../data/services';
+import { serviceSchema, faqSchema, crumbSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const group = groupById(s.circuit);
+const photos: Record<string, { src: ImageMetadata; alt: string }> = {
+  'instalaciones-fotovoltaicas-murcia': { src: fotoCasa, alt: 'Paneles fotovoltaicos de autoconsumo sobre el tejado de una vivienda' },
+  'punto-recarga-vehiculo-electrico-murcia': { src: fotoRecarga, alt: 'Punto de recarga de pared conectado a un vehículo eléctrico en un garaje' },
+  'auditoria-energetica-murcia': { src: fotoNave, alt: 'Instalación fotovoltaica sobre la cubierta de una nave industrial' },
+};
+const photo = photos[s.slug];
+const url = `${site.url}/servicios/${s.slug}/`;
+const others = services.filter((o) => o.slug !== s.slug).sort((a, b) => Number(b.circuit === s.circuit) - Number(a.circuit === s.circuit)).slice(0, 4);
+---
+
+<Layout
+  title={`${s.seoTitle} | ${site.name}`}
+  description={s.description}
+  schema={[
+    serviceSchema(s),
+    faqSchema(s.faqs),
+    crumbSchema([
+      { name: 'Inicio', url: `${site.url}/` },
+      { name: 'Servicios', url: `${site.url}/servicios/` },
+      { name: s.name, url },
+    ]),
+  ]}
+>
+  <section class="shero s-dark">
+    <canvas class="hero__canvas" data-grid aria-hidden="true"></canvas>
+    <div class="wrap">
+      <nav class="crumbs mono" aria-label="Migas de pan" data-reveal="hero">
+        <a href="/">Inicio</a><span>/</span><a href="/servicios/">Servicios</a><span>/</span><span class="volt" aria-current="page">{s.name}</span>
+      </nav>
+      <div class="shero__grid">
+        <div>
+          <p class="mono" style="margin-bottom:22px" data-reveal="hero"><span class="volt">{group.id}</span> <span class="muted">— {group.title}</span></p>
+          <h1 class="display h2" data-split data-hero-title>{s.h1}</h1>
+          <p class="lead" style="margin-top:28px;opacity:.82" data-reveal="hero">{s.lead}</p>
+          <div class="hero__cta" style="margin-top:30px" data-reveal="hero">
+            <a class="btn" href={waLink(`Hola, me gustaría un presupuesto para: ${s.name}`)} target="_blank" rel="noopener">Pedir presupuesto gratis <Icon name="arrow" /></a>
+            <a class="btn btn--ghost" href={`tel:${site.phoneE164}`}><Icon name="phone" /> {site.phone}</a>
+          </div>
+        </div>
+        <dl class="ficha" data-reveal="hero">
+          <div><dt class="mono">Plazo</dt><dd>{s.plazo}</dd></div>
+          <div><dt class="mono">Normativa</dt><dd>{s.norm.label}</dd></div>
+          <div><dt class="mono">Zona</dt><dd>{site.region}</dd></div>
+          <div><dt class="mono">Presupuesto</dt><dd>Gratuito, en menos de 24 h</dd></div>
+          <div><dt class="mono">Firma</dt><dd>Ingeniero colegiado</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  {photo && (
+    <figure class="band band--paper">
+      <div class="wrap"><div class="fig__img band__img" data-clip>
+        <Image src={photo.src} alt={photo.alt} widths={[640, 960, 1248, 1920, 2880].filter((w) => w <= photo.src.width)} sizes="(min-width: 1640px) 1560px, 94vw" loading="eager" />
+      </div></div>
+    </figure>
+  )}
+
+  <section class="section s-paper">
+    <div class="wrap cols">
+      <div>
+        <SectionHead n="01" tag="Qué es">Qué es y para qué sirve</SectionHead>
+        <div class="prose-lg" data-reveal>
+          {s.what.map((p) => <p>{p}</p>)}
+        </div>
+        <aside class="normbox" style="margin-top:40px" data-reveal>
+          <p class="mono">{s.norm.label}</p>
+          <p style="margin-top:8px;opacity:.8">{s.norm.text}</p>
+        </aside>
+      </div>
+      <div>
+        <header class="shead"><p class="shead__tag mono muted">Cuándo lo necesitas</p><h2 class="h3">Casos habituales</h2></header>
+        <ul class="checks" data-reveal>
+          {s.when.map((w, i) => <li><span class="mono">{String(i + 1).padStart(2, '0')}</span><span>{w}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section s-navy">
+    <div class="wrap cols">
+      <div>
+        <SectionHead n="02" tag="Qué incluye">Qué incluye el servicio</SectionHead>
+        <p class="lead muted" data-reveal>Un único interlocutor de principio a fin: visita, cálculo, documento y tramitación.</p>
+      </div>
+      <ol class="checks" data-reveal>
+        {s.includes.map((w, i) => <li><span class="mono volt" style="opacity:1">{String(i + 1).padStart(2, '0')}</span><span>{w}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <Faq n="03" items={s.faqs} id="preguntas">Preguntas sobre este servicio</Faq>
+
+  <section class="section s-dark" style="padding-bottom:0">
+    <div class="wrap">
+      <SectionHead n="04" tag="Otros servicios">Otros servicios</SectionHead>
+      <nav class="others" aria-label="Otros servicios" data-reveal>
+        {others.map((o) => (
+          <a href={`/servicios/${o.slug}/`}>
+            <span class="mono volt">{o.circuit}</span>
+            <b>{o.name}<small>{o.short}</small></b>
+            <Icon name="arrow" />
+          </a>
+        ))}
+      </nav>
+      <p style="margin-top:32px" data-reveal><a class="link" href="/servicios/">Ver todos los servicios <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <Contact n="05" selected={s.slug} />
+</Layout>
