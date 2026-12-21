@@ -9,6 +9,9 @@ import foto from '../assets/medicion.jpg';
 import fotoCasa from '../assets/fotovoltaica-vivienda.jpg';
 import fotoNave from '../assets/fotovoltaica-nave-industrial.jpg';
 import fotoPlanta from '../assets/planta-solar-atardecer.jpg';
+import fotoCuadro from '../assets/revision-cuadro-electrico.jpg';
+import fotoCuadro32 from '../assets/revision-cuadro-electrico-3x2.jpg';
+import fotoPlanos from '../assets/planos-proyecto-electrico.jpg';
 import fotoPlanta32 from '../assets/planta-solar-atardecer-3x2.jpg';
 import { site, facts, process, faqs, areas, waLink } from '../data/site';
 import { groups } from '../data/services';
@@ -77,6 +80,14 @@ const symbols: Record<string, string> = {
     </div>
   </section>
 
+  <!-- FOTO -->
+  <figure class="band">
+    <div class="fig__img band__img" data-clip>
+      <Image class="band__wide" src={fotoPlanta} alt="Planta solar fotovoltaica al atardecer con una línea eléctrica al fondo" widths={[1280, 1920, 2560, 3200]} sizes="100vw" loading="eager" />
+      <Image class="band__tall" src={fotoPlanta32} alt="Planta solar fotovoltaica al atardecer con una línea eléctrica al fondo" widths={[480, 800, 1200]} sizes="100vw" loading="lazy" />
+    </div>
+  </figure>
+
   <!-- POR DÓNDE EMPEZAR: de tu situación al servicio -->
   <section class="section s-paper" id="que-necesitas">
     <div class="wrap faq">
@@ -106,7 +117,12 @@ const symbols: Record<string, string> = {
   <!-- SERVICIOS: CUADRO GENERAL -->
   <section class="section s-dark" id="servicios">
     <div class="wrap">
-      <SectionHead n="02" tag="Servicios">Áreas de <span class="volt">trabajo</span></SectionHead>
+      <div class="shead-fig">
+        <SectionHead n="02" tag="Servicios">Áreas de <span class="volt">trabajo</span></SectionHead>
+        <div class="fig__img shead-fig__img" data-clip>
+          <Image src={fotoPlanos} alt="Revisión del esquema unifilar de un proyecto eléctrico sobre plano" widths={[480, 800, 1200]} sizes="(min-width: 1000px) 40vw, 92vw" loading="lazy" />
+        </div>
+      </div>
       <div class="board">
         {groups.map((g) => (
           <article class="circuit">
@@ -212,8 +228,7 @@ const symbols: Record<string, string> = {
       <SectionHead n="04" tag="Para quién">Particulares y empresas</SectionHead>
       <div class="phases">
         <article class="phase phase--1" data-reveal>
-          <p class="mono">Monofásica — <span class="muted">Particulares</span></p>
-          <p class="phase__v" aria-hidden="true">230<sup>V</sup></p>
+          <p class="mono muted">Particulares</p>
           <div class="phase__img"><Image src={fotoCasa} alt="Paneles fotovoltaicos de autoconsumo sobre el tejado de una vivienda" widths={[480, 800, 1248]} sizes="(min-width: 900px) 46vw, 92vw" loading="lazy" /></div>
           <div>
             <h3 class="h3">Para tu casa</h3>
@@ -228,8 +243,7 @@ const symbols: Record<string, string> = {
           <p><a class="link" href="#contacto">Soy particular <Icon name="arrow" /></a></p>
         </article>
         <article class="phase phase--3" data-reveal>
-          <p class="mono">Trifásica — <span class="muted">Empresas</span></p>
-          <p class="phase__v" aria-hidden="true">400<sup>V</sup></p>
+          <p class="mono muted">Empresas</p>
           <div class="phase__img"><Image src={fotoNave} alt="Instalación fotovoltaica sobre la cubierta de una nave industrial" widths={[480, 800, 1248]} sizes="(min-width: 900px) 46vw, 92vw" loading="lazy" /></div>
           <div>
             <h3 class="h3">Para tu negocio</h3>
@@ -273,8 +287,8 @@ const symbols: Record<string, string> = {
   <!-- FOTO -->
   <figure class="band">
     <div class="fig__img band__img" data-clip>
-      <Image class="band__wide" src={fotoPlanta} alt="Planta solar fotovoltaica al atardecer con una línea eléctrica al fondo" widths={[1280, 1920, 2560, 3200]} sizes="100vw" loading="lazy" />
-      <Image class="band__tall" src={fotoPlanta32} alt="Planta solar fotovoltaica al atardecer con una línea eléctrica al fondo" widths={[480, 800, 1200]} sizes="100vw" loading="lazy" />
+      <Image class="band__wide" src={fotoCuadro} alt="Ingeniero revisando un cuadro eléctrico e inversores fotovoltaicos con una tablet" widths={[1280, 1920, 2560, 3200]} sizes="100vw" loading="lazy" />
+      <Image class="band__tall" src={fotoCuadro32} alt="Ingeniero revisando un cuadro eléctrico e inversores fotovoltaicos con una tablet" widths={[480, 800, 1200]} sizes="100vw" loading="lazy" />
     </div>
   </figure>
 

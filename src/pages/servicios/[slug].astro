@@ -3,6 +3,9 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import fotoCasa from '../../assets/fotovoltaica-vivienda.jpg';
 import fotoNave from '../../assets/fotovoltaica-nave-industrial.jpg';
+import fotoCuadro from '../../assets/revision-cuadro-electrico-3x2.jpg';
+import fotoPlanos from '../../assets/planos-proyecto-electrico.jpg';
+import fotoTopo from '../../assets/topografia-estacion-total.jpg';
 import fotoRecarga from '../../assets/punto-recarga-garaje.jpg';
 import SectionHead from '../../components/SectionHead.astro';
 import Icon from '../../components/Icon.astro';
@@ -21,6 +24,10 @@ const photos: Record<string, { src: ImageMetadata; alt: string }> = {
   'instalaciones-fotovoltaicas-murcia': { src: fotoCasa, alt: 'Paneles fotovoltaicos de autoconsumo sobre el tejado de una vivienda' },
   'punto-recarga-vehiculo-electrico-murcia': { src: fotoRecarga, alt: 'Punto de recarga de pared conectado a un vehículo eléctrico en un garaje' },
   'auditoria-energetica-murcia': { src: fotoNave, alt: 'Instalación fotovoltaica sobre la cubierta de una nave industrial' },
+  'proyectos-electricos-murcia': { src: fotoPlanos, alt: 'Revisión del esquema unifilar de un proyecto eléctrico sobre plano' },
+  'ingenieria-industrial-murcia': { src: fotoCuadro, alt: 'Ingeniero revisando un cuadro eléctrico e inversores en una nave industrial' },
+  'boletin-electrico-murcia': { src: fotoCuadro, alt: 'Ingeniero revisando un cuadro eléctrico con una tablet' },
+  'topografia-murcia': { src: fotoTopo, alt: 'Estación total topográfica y técnico con jalón en una parcela con almendros' },
 };
 const photo = photos[s.slug];
 const url = `${site.url}/servicios/${s.slug}/`;
