@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import Faq from '../components/FAQ.astro';
 import Contact from '../components/Contact.astro';
 import foto from '../assets/medicion.jpg';
+import fotoRecarga from '../assets/punto-recarga-garaje.jpg';
 import fotoCasa from '../assets/fotovoltaica-vivienda.jpg';
 import fotoNave from '../assets/fotovoltaica-nave-industrial.jpg';
 import fotoPlanta from '../assets/planta-solar-atardecer.jpg';
@@ -45,8 +46,7 @@ const symbols: Record<string, string> = {
 >
   <!-- HERO -->
   <section class="hero s-dark" id="inicio">
-    <canvas class="hero__canvas" data-grid aria-hidden="true"></canvas>
-    <div class="hero__glow" aria-hidden="true"></div>
+    <Image class="hero__photo" src={fotoRecarga} alt="Coche eléctrico cargando en un punto de recarga instalado en un garaje" widths={[960, 1440, 1920, 2560, 2880]} sizes="max(100vw, 150svh)" loading="eager" fetchpriority="high" />
     <div class="wrap hero__in">
       <div class="hero__meta mono" data-reveal="hero">
         <span><i class="dot"></i>En servicio · {site.hours}</span>
@@ -68,9 +68,6 @@ const symbols: Record<string, string> = {
             <a class="btn btn--ghost" href={`tel:${site.phoneE164}`}><Icon name="phone" /> {site.phone}</a>
           </div>
         </div>
-        <p class="legend mono" data-reveal="hero" aria-hidden="true">
-          <span><i class="dot" style="width:6px;height:6px;margin-right:9px"></i>Red en tensión</span><span class="muted">400 V · 50 Hz</span>
-        </p>
       </div>
     </div>
     <div class="wrap" style="width:100%">
